@@ -38,7 +38,7 @@ without access to the owner's account.
 
 Two cases: putting files back on a live host, or rebuilding the host.
 
-`v1.2.14` is the known-good baseline. If this repo is lost or rewritten, download
+`v1.2.15` is the known-good baseline. If this repo is lost or rewritten, download
 the release archive (`Source code (zip)`) from the Releases page rather than
 cloning `main`.
 
@@ -126,10 +126,15 @@ inherited by every location, including the proxied `/school/`, `/api/` and
 `/crypto-api/` blocks, whose inline `<style>` and login script are not covered
 by any hash and would be blocked. That block therefore repeats the five
 server-level headers as well — defining any `add_header` in a location cancels
-inheritance of the parent set. The policy covers the static site alone —
-`script-src`/`style-src 'self'` plus `img-src data:` for the inline SVG
-favicon — since the homepage loads no scripts; do not add cdnjs or `'sha256-…'`
-values back unless a page actually uses them.
+inheritance of the parent set. The policy covers the static site alone, and
+its sources match what the pages actually load: `script-src` allows cdnjs
+(anchor-js on `API.html`, `RELEASES.html`, `CHAMBER_OF_PRIMES.html`) and pins
+every inline script body by hash — the shared `anchors.add();` snippet plus
+the two per-page JSON-LD blocks; `style-src 'self' 'unsafe-inline'` is
+required because `lab.html`/`chamber.html` use `style="…"` attributes and
+anchor-js injects a stylesheet with `insertRule` at runtime; `img-src data:`
+covers the inline SVG favicon. An edited inline script changes its hash and is
+dropped silently, so re-hash after touching one.
 
 After applying, check negotiation and headers (the three private vhosts answer
 401, which still carries the `always` headers):
