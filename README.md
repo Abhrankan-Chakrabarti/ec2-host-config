@@ -38,7 +38,7 @@ without access to the owner's account.
 
 Two cases: putting files back on a live host, or rebuilding the host.
 
-`v1.2.15` is the known-good baseline. If this repo is lost or rewritten, download
+`v1.2.16` is the known-good baseline. If this repo is lost or rewritten, download
 the release archive (`Source code (zip)`) from the Releases page rather than
 cloning `main`.
 
@@ -133,8 +133,9 @@ every inline script body by hash — the shared `anchors.add();` snippet plus
 the two per-page JSON-LD blocks; `style-src 'self' 'unsafe-inline'` is
 required because `lab.html`/`chamber.html` use `style="…"` attributes and
 anchor-js injects a stylesheet with `insertRule` at runtime; `img-src data:`
-covers the inline SVG favicon. An edited inline script changes its hash and is
-dropped silently, so re-hash after touching one.
+covers the inline SVG favicon and `font-src 'self' data:` the icon
+`@font-face` inside that injected stylesheet. An edited inline script changes
+its hash and is dropped silently, so re-hash after touching one.
 
 After applying, check negotiation and headers (the three private vhosts answer
 401, which still carries the `always` headers):
