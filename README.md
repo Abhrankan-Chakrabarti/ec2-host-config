@@ -38,7 +38,7 @@ without access to the owner's account.
 
 Two cases: putting files back on a live host, or rebuilding the host.
 
-`v1.2.13` is the known-good baseline. If this repo is lost or rewritten, download
+`v1.2.14` is the known-good baseline. If this repo is lost or rewritten, download
 the release archive (`Source code (zip)`) from the Releases page rather than
 cloning `main`.
 
@@ -120,6 +120,17 @@ so only it has the nested `expires 30d` rule. Cockpit's `gzip off` and the
 Cockpit/Kuma asset cache headers are intentional — do not add filesystem
 `expires` rules to proxied vhosts, they would 404 the apps' own assets.
 
+Only the abhrankan vhost sets a `Content-Security-Policy`, and it sits inside
+`location /`, not at server level: server-level `add_header` values are
+inherited by every location, including the proxied `/school/`, `/api/` and
+`/crypto-api/` blocks, whose inline `<style>` and login script are not covered
+by any hash and would be blocked. That block therefore repeats the five
+server-level headers as well — defining any `add_header` in a location cancels
+inheritance of the parent set. The policy covers the static site alone —
+`script-src`/`style-src 'self'` plus `img-src data:` for the inline SVG
+favicon — since the homepage loads no scripts; do not add cdnjs or `'sha256-…'`
+values back unless a page actually uses them.
+
 After applying, check negotiation and headers (the three private vhosts answer
 401, which still carries the `always` headers):
 
@@ -130,6 +141,8 @@ for host in status cockpit uptime; do
 done
 sudo nginx -T | grep -c 'http2 on'    # 5 with every vhost enabled
 curl -skI https://uptime.abhrankan.duckdns.org/ | grep -iE 'strict-transport|x-content-type|x-frame|referrer|permissions'
+curl -skI https://abhrankan.duckdns.org/ | grep -i content-security-policy
+curl -skI https://abhrankan.duckdns.org/school/login.html | grep -ci content-security-policy   # expect 0
 ```
 
 ### Rebuild the instance
