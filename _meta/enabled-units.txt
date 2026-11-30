@@ -42,7 +42,7 @@ systemd-userdbd.socket               enabled enabled
 abhrankan-status.timer               enabled disabled
 certbot-renew.timer                  enabled disabled
 dnf-automatic-install.timer          enabled disabled
-dnf-automatic.timer                  enabled disabled
+dnf-automatic.timer                  masked  disabled
 fstrim.timer                         enabled enabled
 logrotate.timer                      enabled enabled
 quartz-oracle-heartbeat.timer        enabled disabled

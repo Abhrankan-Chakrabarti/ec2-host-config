@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Let's Encrypt renewal check
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+RandomizedDelaySec=15m
+Persistent=true
+AccuracySec=1m
+
+[Install]
+WantedBy=timers.target
