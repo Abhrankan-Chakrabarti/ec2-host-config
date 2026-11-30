@@ -52,9 +52,17 @@ trees are not covered by copying the flat units, so install them explicitly
 sudo install -D -m 0644 systemd/cockpit.socket.d/override.conf /etc/systemd/system/cockpit.socket.d/override.conf
 sudo install -D -m 0644 systemd/dnf-automatic-install.timer.d/time.conf /etc/systemd/system/dnf-automatic-install.timer.d/time.conf
 sudo install -D -m 0644 systemd/dnf-automatic-install.service.d/autoreboot.conf /etc/systemd/system/dnf-automatic-install.service.d/autoreboot.conf
+sudo ln -sf /dev/null /etc/systemd/system/dnf-automatic.timer
 sudo install -D -m 0644 systemd/quartz-oracle.service.d/bind.conf /etc/systemd/system/quartz-oracle.service.d/bind.conf
 sudo install -D -m 0644 systemd/quartz-oracle.service.d/hardening.conf /etc/systemd/system/quartz-oracle.service.d/hardening.conf
 ```
+
+The `ln -sf` line masks the stock `dnf-automatic.timer`. The plain timer
+reads the same `/etc/dnf/automatic.conf` and applies the same security-only
+updates, so with it enabled the install timer above is a second daily pass
+(observed 2026-11-30 at 06:40 and again at 06:57). Mask rather than disable:
+the vendor preset is `disabled`, but the unit ships `enabled`, and only a mask
+survives anything that would re-enable it.
 
 `sshd` reads only `/etc/ssh/sshd_config` and `/etc/ssh/sshd_config.d/*.conf`, so
 the SSH files are installed one by one as well. `50-redhat.conf` ships with
