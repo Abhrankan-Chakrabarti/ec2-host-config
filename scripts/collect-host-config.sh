@@ -57,7 +57,7 @@ dump_crontab() {
 }
 dump_crontab root "$OUT/_meta/root.crontab"
 dump_crontab ec2-user "$OUT/_meta/ec2-user.crontab"
-systemctl list-unit-files --type=service,socket,timer --state=enabled --no-pager \
+systemctl list-unit-files --type=service,socket,timer --state=enabled,masked --no-pager \
   > "$OUT/_meta/enabled-units.txt" 2>/dev/null || true
 
 echo "--- secret scan (inspect before upload) ---"
