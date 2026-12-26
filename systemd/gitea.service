@@ -1,0 +1,41 @@
+[Unit]
+Description=Gitea (self-hosted Git service)
+After=network.target
+
+[Service]
+Type=simple
+User=gitea
+Group=gitea
+WorkingDirectory=/var/lib/gitea
+Environment=USER=gitea
+Environment=HOME=/var/lib/gitea/home
+Environment=GITEA_WORK_DIR=/var/lib/gitea
+ExecStart=/usr/local/bin/gitea web --config /etc/gitea/app.ini
+Restart=on-failure
+RestartSec=3s
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gitea /var/log/gitea
+ReadOnlyPaths=/etc/gitea
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+# Resource limits sized for a 1 GiB t4g.micro
+MemoryHigh=256M
+MemoryMax=320M
+MemorySwapMax=256M
+TasksMax=128
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

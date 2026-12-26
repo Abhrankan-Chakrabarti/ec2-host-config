@@ -28,6 +28,7 @@ without access to the owner's account.
 
 - `/etc/pixel-forensics.env`, `/etc/quartz-oracle.env` (application secrets)
 - `/etc/quartz-oracle-heartbeat.env` (Uptime Kuma push token)
+- `/etc/gitea/app.ini`, `/var/lib/gitea/` (Gitea tokens, SQLite database, and Git repositories)
 - `/etc/nginx/*.htpasswd` (password hashes)
 - `/etc/letsencrypt/archive/`, `live/`, `accounts/` (TLS private keys)
 - `/etc/ssh/ssh_host_*` (host private keys)
