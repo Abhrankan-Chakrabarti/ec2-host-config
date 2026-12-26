@@ -73,7 +73,7 @@ jobs:
             # Certbot material is not in this repo; stand in a throwaway pair.
             for d in abhrankan.duckdns.org cockpit.abhrankan.duckdns.org \
                      status.abhrankan.duckdns.org uptime.abhrankan.duckdns.org \
-                     git.abhrankan.duckdns.org \
+                     git.abhrankan.duckdns.org family.abhrankan.duckdns.org \
                      forensic.dpdns.org pixel.forensic.dpdns.org; do
               mkdir -p "/etc/letsencrypt/live/$d"
               cp /tls/fullchain.pem "/etc/letsencrypt/live/$d/fullchain.pem"
