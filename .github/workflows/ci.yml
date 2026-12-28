@@ -39,6 +39,17 @@ jobs:
           done
           exit $status
 
+      - name: SSH config files documented
+        run: |
+          status=0
+          for f in $(find ssh -type f | sort); do
+            if ! grep -qE "install -D -m 0?[0-7]{3} ${f} " README.md; then
+              echo "missing restore install line for ${f}"
+              status=1
+            fi
+          done
+          exit $status
+
       - name: JSON validity
         run: |
           for f in backup/*.json; do
