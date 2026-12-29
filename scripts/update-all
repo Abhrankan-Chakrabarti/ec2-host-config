@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== [1/2] Updating Main Portal (forensic.dpdns.org) ==="
+echo "=== [1/3] Updating Main Portal (forensic.dpdns.org) ==="
 sudo git -C /var/www/forensic fetch origin build
 sudo git -C /var/www/forensic reset --hard origin/build
 sudo chown -R nginx:nginx /var/www/forensic
 
 echo ""
-echo "=== [2/2] Updating Pixel Workbench (pixel.forensic.dpdns.org) ==="
+echo "=== [2/3] Updating Pixel Workbench (pixel.forensic.dpdns.org) ==="
 OLD_HEAD=$(sudo git -C /opt/pixel-forensics-workbench rev-parse HEAD)
 sudo git -C /opt/pixel-forensics-workbench pull
 NEW_HEAD=$(sudo git -C /opt/pixel-forensics-workbench rev-parse HEAD)
@@ -18,4 +18,13 @@ if [ "$OLD_HEAD" != "$NEW_HEAD" ]; then
     echo "✓ Service successfully restarted."
 else
     echo "✓ Already up to date. No restart needed."
+fi
+
+echo ""
+echo "=== [3/3] Updating Family Tree (family.abhrankan.duckdns.org) ==="
+if [ -d /var/www/family-tree/.git ]; then
+    sudo git -c safe.directory=/var/www/family-tree -C /var/www/family-tree pull --ff-only
+    sudo chown -R nginx:nginx /var/www/family-tree
+else
+    echo "Skipped: /var/www/family-tree/.git not found."
 fi
