@@ -1,5 +1,7 @@
 # ec2-host-config
 
+![ec2-host-config banner](assets/banner.jpg)
+
 [![Config CI](https://github.com/Abhrankan-Chakrabarti/ec2-host-config/actions/workflows/ci.yml/badge.svg)](https://github.com/Abhrankan-Chakrabarti/ec2-host-config/actions/workflows/ci.yml)
 
 Sanitized configuration snapshot for the personal-services EC2 instance
